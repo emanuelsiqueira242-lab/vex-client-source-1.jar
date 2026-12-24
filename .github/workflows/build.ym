@@ -1,0 +1,20 @@
+name: Compilar Vex Client
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o vex-client-source-1.jar
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.0
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vex-client
+          path: build/libs/*.jar
