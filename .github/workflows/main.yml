@@ -10,14 +10,13 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: Extrair e compilar
-        run: |
-          unzip -q vex-client-source.jar -d src-vex
-          F=$(find src-vex -name 'build.gradle*' | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
-          if [ -z "$F" ]; then echo "Sem build.gradle"; find src-vex | head -50; exit 1; fi
-          cd "$(dirname "$F")"
-          if [ -f gradlew ]; then bash gradlew build; else gradle build; fi
+        with:
+          gradle-version: '9.2.1'
+      - run: unzip -q *.zip
+      - run: gradle build --no-daemon
+        working-directory: vex-client
       - uses: actions/upload-artifact@v4
         with:
-          name: vex-client
-          path: src-vex/**/build/libs/*.jar
+          name: Vex-Client-JAR
+          path: vex-client/build/libs/*.jar
+          if-no-files-found: error
